@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escape from Tarkov — Инструкция по активации Twitch Drops | neznaykass</title>
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --card: #151821;
+      --card2: #1b1f2b;
+      --border: #262c3d;
+      --text: #eef1f7;
+      --muted: #98a2b3;
+      --gold: #d4b475;
+      --purple: #9146ff;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(145,70,255,0.12), transparent 40%),
+                  radial-gradient(circle at 85% 10%, rgba(212,180,117,0.12), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(12,14,19,0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      text-decoration: none; color: var(--muted); background: var(--card); border: 1px solid var(--border);
+      transition: .18s;
+    }
+    .pill:hover, .pill.active { color: #fff; border-color: var(--gold); background: rgba(212,180,117,0.14); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, rgba(212,180,117,0.16), rgba(145,70,255,0.14)), var(--card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 28px 30px; margin-bottom: 26px;
+    }
+    .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--gold); text-transform: uppercase; margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 900; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 720px; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr); gap: 22px; align-items: start; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    }
+    .step { display: flex; gap: 16px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .step:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+    .num {
+      flex: 0 0 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), #6d28d9);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; color: #fff; box-shadow: 0 6px 18px rgba(145,70,255,0.35);
+    }
+    .step-body { flex: 1; min-width: 0; }
+    .step-title { font-size: 17px; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .step-text { color: #d0d5dd; font-size: 14.5px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+      padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 13.5px;
+      text-decoration: none; color: #fff; background: var(--purple); transition: .15s;
+    }
+    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn.gold { background: var(--gold); color: #111; }
+    .shot-wrap {
+      margin-top: 12px; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); cursor: zoom-in; background: #0a0c10;
+    }
+    .shot-wrap img { width: 100%; display: block; transition: .2s; }
+    .shot-wrap:hover img { transform: scale(1.01); }
+    .shot-cap { font-size: 12px; color: var(--muted); padding: 8px 12px; background: var(--card2); }
+    .sidebar { position: sticky; top: 76px; }
+    .side-title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; margin-bottom: 14px; color: var(--amber); }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .info-list li {
+      font-size: 13.5px; color: #d0d5dd; background: var(--card2);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 11px 13px;
+    }
+    .info-list b { color: #fff; }
+    .footer { text-align: center; margin-top: 40px; color: var(--muted); font-size: 13px; }
+    .footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 99;
+      display: none; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 12px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span> neznaykass · Инструкции Twitch Drops</a>
+      <nav class="nav-links">
+        <a class="pill" href="./index.html">Rust Drops</a>
+        <a class="pill active" href="./eft.html">Escape from Tarkov</a>
+        <a class="pill" href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">Наш магазин Playerok ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Пошаговая инструкция по активации</div>
+      <h1>Escape from Tarkov — Twitch Drops</h1>
+      <p>Активация занимает 1–2 минуты. Пароль от вашего аккаунта Escape from Tarkov НЕ нужен — вы просто привязываете выданный Twitch-аккаунт в личном кабинете на официальном сайте игры.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="step-body">
+            <div class="step-title">Войдите в выданный Twitch-аккаунт (в режиме Инкогнито)</div>
+            <div class="step-text">
+              Откройте браузер на ПК в режиме <b>Инкогнито (Ctrl+Shift+N)</b> — так не будет конфликта с вашим основным аккаунтом. Перейдите на Twitch, выйдите из старого аккаунта (если были авторизованы) и войдите по выданным <b>логину и паролю</b>.
+            </div>
+            <a class="btn" href="https://www.twitch.tv/login" target="_blank" rel="noopener">Открыть Twitch.tv ↗</a>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">2</div>
+          <div class="step-body">
+            <div class="step-title">Если Twitch просит код с почты — просто пропустите!</div>
+            <div class="step-text">
+              Почта для активации <b>не нужна</b>. Нажмите <b>«Напомнить позже»</b>, крестик <b>«×»</b> в углу окна или просто нажмите <b>F5</b> на клавиатуре.
+            </div>
+            <div class="shot-wrap" onclick="openZoom(this)">
+              <img src="./img/step_twitch_email.png" alt="Пропуск подтверждения почты Twitch" />
+              <div class="shot-cap">🔍 Нажмите на картинку, чтобы увеличить</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">3</div>
+          <div class="step-body">
+            <div class="step-title">Если появилась ошибка «Произошла ошибка. Попробуйте снова»</div>
+            <div class="step-text">
+              Откройте другой браузер (лучше всего <b>Google Chrome в Инкогнито</b>). Если ошибка остаётся — отключите блокировщики рекламы / расширения или попробуйте сменить IP (VPN) на время входа.
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">4</div>
+          <div class="step-body">
+            <div class="step-title">Привяжите Twitch на официальном сайте Escape from Tarkov</div>
+            <div class="step-text">
+              Перейдите в раздел связанных аккаунтов профиля EFT. Если там уже был привязан другой Twitch — сначала нажмите <b>«Отвязать»</b>. Затем нажмите <b>«ПРИВЯЗАТЬ TWITCH АККАУНТ»</b> и подтвердите кнопкой <b>«Authorize»</b>.
+            </div>
+            <a class="btn gold" href="https://profile.tarkov.com/profile/accounts" target="_blank" rel="noopener">Открыть profile.tarkov.com/profile/accounts ↗</a>
+            <div class="shot-wrap" onclick="openZoom(this)">
+              <img src="./img/eft_step_link.png" alt="Привязка Twitch на profile.tarkov.com" />
+              <div class="shot-cap">🔍 Нажмите на картинку, чтобы увеличить</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">5</div>
+          <div class="step-body">
+            <div class="step-title">Заберите все кейсы и награды в игре у Прапора</div>
+            <div class="step-text">
+              Готово! Зайдите в Escape from Tarkov и откройте вкладку <b>«Сообщения»</b> в правом нижнем углу экрана — кейсы придут от Прапора.<br />
+              ⏳ <i>Обратите внимание: в EFT иногда бывают задержки доставки со стороны серверов игры до нескольких часов. Если вы ранее не получали эти дропы, они гарантированно придут!</i>
+            </div>
+            <div class="shot-wrap" onclick="openZoom(this)">
+              <img src="./img/eft_step_messages.png" alt="Вкладка Сообщения в Escape from Tarkov" />
+              <div class="shot-cap">🔍 Нажмите на картинку, чтобы увеличить</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card sidebar">
+        <div class="side-title">⚠️ Важная информация</div>
+        <ul class="info-list">
+          <li><b>100% безопасно:</b> привязка Twitch — официальная функция игры, санкций и банов за неё не бывает.</li>
+          <li><b>Работает в любом регионе:</b> активировать можно из любой точки мира, ограничений нет.</li>
+          <li><b>Выдача в 1 руки:</b> аккаунт после покупки остаётся вашим навсегда.</li>
+          <li><b>1 раз на аккаунт:</b> каждый конкретный дроп можно получить на игровой аккаунт EFT только один раз (включая прошлые вайпы).</li>
+          <li><b>Лучше с ПК:</b> привязывайте через полную браузерную версию на компьютере — в мобильном приложении Twitch часто бывают баги.</li>
+          <li><b>Нужна помощь?</b> Напишите прямо в чат сделки на Playerok (или команду <code>!продавец</code>) — мы всегда на связи и поможем!</li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      © 2026 Магазин <a href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">neznaykass</a> · Автовыдача 24/7
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+    <img id="lb-img" src="" alt="Увеличенный скриншот" />
+  </div>
+  <script>
+    function openZoom(el) {
+      const img = el.querySelector('img');
+      if (!img) return;
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb').classList.add('open');
+    }
+  </script>
+</body>
+</html>
