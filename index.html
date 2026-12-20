@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>Rust Drops — Инструкция по активации | neznaykass</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-hover: rgba(255, 255, 255, 0.065);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --twitch: #9146ff;
+      --twitch-2: #c084fc;
+      --kick: #22c55e;
+      --kick-2: #53fc18;
+      --danger-bg: rgba(239, 68, 68, 0.09);
+      --danger-border: rgba(239, 68, 68, 0.32);
+      --danger-text: #fca5a5;
+      --info-bg: rgba(14, 165, 233, 0.09);
+      --info-border: rgba(56, 189, 248, 0.30);
+      --info-text: #bae6fd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 85% 5%, rgba(145, 70, 255, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 10% 90%, rgba(34, 197, 94, 0.12), transparent 65%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #cd412b, #9146ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 18px rgba(145, 70, 255, 0.35);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.15s ease;
+    }
+
+    .store-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .hero {
+      position: relative;
+      border-radius: 24px;
+      padding: 32px 32px 28px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse 65% 80% at 92% 20%, rgba(145, 70, 255, 0.22), transparent 65%),
+        radial-gradient(ellipse 55% 80% at 8% 100%, rgba(34, 197, 94, 0.16), transparent 65%),
+        rgba(255, 255, 255, 0.03);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--twitch-2);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .tab-btn {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tab-btn.active-twitch {
+      color: #ffffff;
+      border-color: rgba(168, 85, 247, 0.65);
+      background: linear-gradient(135deg, rgba(145, 70, 255, 0.35), rgba(145, 70, 255, 0.15));
+      box-shadow: 0 0 24px rgba(145, 70, 255, 0.25);
+    }
+
+    .tab-btn.active-kick {
+      color: #ffffff;
+      border-color: rgba(34, 197, 94, 0.65);
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.32), rgba(34, 197, 94, 0.12));
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.22);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .layout { grid-template-columns: 1fr; }
+      .hero { padding: 24px 20px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 26px;
+    }
+
+    .section-panel { display: none; }
+    .section-panel.visible { display: block; }
+
+    .timeline {
+      list-style: none;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 33px;
+      top: 18px;
+      bottom: 24px;
+      width: 2px;
+      background: var(--line);
+    }
+
+    .step {
+      position: relative;
+      display: flex;
+      gap: 18px;
+      padding-bottom: 26px;
+    }
+
+    .step:last-child { padding-bottom: 0; }
+
+    .step-num {
+      position: relative;
+      z-index: 2;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--twitch), var(--twitch-2));
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(145, 70, 255, 0.35);
+    }
+
+    .kick-theme .step-num {
+      background: linear-gradient(135deg, #16a34a, #4ade80);
+      color: #052e16;
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.35);
+    }
+
+    .step-body {
+      flex: 1;
+      padding-top: 3px;
+    }
+
+    .step-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-body p {
+      font-size: 15px;
+      color: #d4d4d8;
+      margin-bottom: 10px;
+    }
+
+    .step-body p:last-child { margin-bottom: 0; }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: rgba(145, 70, 255, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.42);
+      color: #e9d5ff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      margin: 4px 6px 8px 0;
+      transition: 0.15s ease;
+    }
+
+    .action-link:hover {
+      background: rgba(145, 70, 255, 0.30);
+      color: #ffffff;
+    }
+
+    .kick-theme .action-link {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.42);
+      color: #bbf7d0;
+    }
+
+    .kick-theme .action-link:hover {
+      background: rgba(34, 197, 94, 0.28);
+      color: #ffffff;
+    }
+
+    .callout {
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .callout.warn {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .callout.info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+    }
+
+    .callout b { color: #ffffff; }
+
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .side-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-list li {
+      font-size: 13.5px;
+      color: #d4d4d8;
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.48;
+    }
+
+    .side-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--twitch-2);
+      font-weight: 900;
+    }
+
+    .side-list li b { color: #ffffff; }
+
+    .quick-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quick-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.15s ease;
+    }
+
+    .quick-link-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .quick-link-card span.sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--twitch-2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <div class="brand-icon">R</div>
+        <div>
+          <div class="brand-name">neznaykass · Rust Drops</div>
+          <div class="brand-sub">Инструкция по активации скинов за 3 минуты</div>
+        </div>
+      </a>
+      <a class="store-btn" href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">
+        🛍️ Наш магазин на Playerok
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <span class="eyebrow">Пошаговая инструкция</span>
+      <h1>Активация Rust Twitch &amp; Kick Drops</h1>
+      <p>Выберите нужную платформу ниже и пройдите шаги строго по порядку — скины придут в ваш инвентарь Steam через 1–2 минуты. Если вы купили комплект <b>64/64</b> или <b>12/12</b>, выполните сначала вкладку <b>Twitch</b>, затем <b>Kick</b>.</p>
+
+      <div class="tabs">
+        <button id="btn-twitch" class="tab-btn active-twitch" onclick="switchTab('twitch')">
+          🟣 Twitch Drops (Раунды 51–56)
+        </button>
+        <button id="btn-kick" class="tab-btn" onclick="switchTab('kick')">
+          🟢 Kick Drops (4 раунд)
+        </button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- MAIN CONTENT -->
+      <div>
+        <!-- TWITCH PANEL -->
+        <section id="panel-twitch" class="card section-panel visible">
+          <ol class="timeline">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Используйте браузер Google Chrome (желательно с ПК)</div>
+                <p>Активацию лучше выполнять в <b>Google Chrome</b>. В Яндекс Браузере и мобильном приложении Twitch часто возникают ошибки входа. Если появляется ошибка <i>«Произошла ошибка. Попробуйте снова»</i> — смените браузер или откройте режим Инкогнито (<span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">N</span>).</p>
+                <a class="action-link" href="https://www.google.com/intl/ru/chrome/" target="_blank" rel="noopener">Скачать Google Chrome ↗</a>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Войдите в выданный аккаунт Twitch</div>
+                <p>Откройте Twitch, выйдите из своего личного аккаунта и войдите в купленный аккаунт Twitch по выданным данным.</p>
+                <a class="action-link" href="https://www.twitch.tv/" target="_blank" rel="noopener">Открыть Twitch.tv ↗</a>
+                <div class="callout info">
+                  <b>Если Twitch просит код с почты:</b> просто нажмите <b>«Напомнить позже»</b>, крестик <b>×</b> или обновите страницу (<span class="kbd">F5</span>) — подтверждать почту не нужно!
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Перейдите на сайт Facepunch и подключите СНАЧАЛА ваш Steam</div>
+                <p>Откройте официальный портал привязки Rust Drops и войдите в <b>ваш Steam</b>, на который вы хотите получить скины.</p>
+                <a class="action-link" href="https://twitch.facepunch.com/connect#account" target="_blank" rel="noopener">Открыть twitch.facepunch.com ↗</a>
+                <div class="callout warn">
+                  <b>⚠️ ОЧЕНЬ ВАЖНО!</b> Сначала подключайте именно <b>ваш Steam</b>, а уже потом выданный Twitch! На Steam обязательно должна быть <b>куплена игра Rust</b> (семейный доступ Family Sharing не подходит).
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">Если Steam уже был привязан к другому Twitch — отвяжите его</div>
+                <p>Если после входа в Steam вы видите кнопку <b>UNLINK ACCOUNT</b> (Отвязать аккаунт), нажмите её, чтобы сбросить старую привязку, и вернитесь к <b>Шагу 3</b>.</p>
+                <div class="callout info">
+                  Если кнопки <b>UNLINK ACCOUNT</b> нет — просто переходите к следующему шагу.
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">5</div>
+              <div class="step-body">
+                <div class="step-title">Подключите выданный Twitch и нажмите ACTIVATE DROPS</div>
+                <p>Нажмите фиолетовую кнопку <b>SIGN IN WITH TWITCH</b>, подтвердите доступ, а затем нажмите зелёную кнопку <b>ACTIVATE DROPS</b> (Активировать дропы).</p>
+                <div class="callout info">
+                  <b>Ошибка «That Twitch account is already linked to a Steam account»?</b> Не паникуйте — это известный баг браузера. Откройте окно <b>Инкогнито</b> (<span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">N</span>) и пройдите инструкцию заново с Шага 2.
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">6</div>
+              <div class="step-body">
+                <div class="step-title">Нажмите CHECK FOR MISSING DROPS</div>
+                <p>После привязки нажмите кнопку <b>CHECK FOR MISSING DROPS</b> (Проверить наличие дропов). Появится сообщение <i>«Attempting to give your Steam account X Twitch Drops...»</i> — скины отправлены!</p>
+                <div class="callout warn">
+                  <b>Нет кнопки CHECK FOR MISSING DROPS?</b> Значит, вы сначала подключили Twitch, а потом Steam. Нажмите <b>UNLINK ACCOUNT</b> и сделайте заново с Шага 3.
+                </div>
+                <div class="callout info">
+                  <b>Пишет, что дропов нет?</b> Зайдите в инвентарь Twitch и нажмите «Забрать» напротив наград, затем снова нажмите <b>CHECK FOR MISSING DROPS</b>:<br />
+                  <a class="action-link" href="https://www.twitch.tv/drops/inventory" target="_blank" rel="noopener">Открыть инвентарь Twitch Drops ↗</a>
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">7</div>
+              <div class="step-body">
+                <div class="step-title">Проверьте инвентарь Steam / Rust</div>
+                <p>Через 1–2 минуты перезайдите в Rust или откройте инвентарь Steam — все скины уже у вас! Приятной игры 😉</p>
+                <a class="action-link" href="https://steamcommunity.com/" target="_blank" rel="noopener">Открыть Steam ↗</a>
+                <div class="callout warn">
+                  Если скины не появились в течение часа — нажмите <b>CHECK FOR MISSING DROPS</b> ещё раз и проверьте, точно ли вы вошли в свой аккаунт Steam.
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- KICK PANEL -->
+        <section id="panel-kick" class="card section-panel kick-theme">
+          <ol class="timeline">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div class="step-body">
+                <div class="step-title">Войдите в выданный аккаунт Kick</div>
+                <p>Откройте Kick.com (желательно в <b>Google Chrome</b> на ПК), выйдите из своего аккаунта и войдите по выданным логину и паролю.</p>
+                <a class="action-link" href="https://kick.com/" target="_blank" rel="noopener">Открыть Kick.com ↗</a>
+                <div class="callout info">
+                  <b>Если Kick запрашивает 2FA-код (6 цифр):</b> откройте выданную в заказе <b>2FA-ссылку</b> в новой вкладке — там сразу покажется актуальный 6-значный код для входа!
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">2</div>
+              <div class="step-body">
+                <div class="step-title">Откройте портал Kick Drops Rust и подключите СНАЧАЛА ваш Steam</div>
+                <p>Перейдите на официальный сайт Kick Drops от Facepunch и сначала привяжите <b>ваш Steam</b> с купленной игрой Rust.</p>
+                <a class="action-link" href="https://kick.facepunch.com/" target="_blank" rel="noopener">Открыть kick.facepunch.com ↗</a>
+                <div class="callout warn">
+                  <b>⚠️ Важно:</b> сначала всегда подключайте <b>Steam</b>, и только потом выданный <b>Kick</b>! Если ранее был привязан другой Kick — нажмите <b>UNLINK ACCOUNT</b> и подключите заново.
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">3</div>
+              <div class="step-body">
+                <div class="step-title">Подключите Kick и нажмите ACTIVATE DROPS → CHECK FOR MISSING DROPS</div>
+                <p>Привяжите выданный аккаунт Kick, нажмите <b>ACTIVATE DROPS</b>, а затем обязательно нажмите <b>CHECK FOR MISSING DROPS</b>.</p>
+                <div class="callout info">
+                  Если вылезла ошибка привязки — откройте режим <b>Инкогнито</b> (<span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">N</span>) и повторите с Шага 1.
+                </div>
+              </div>
+            </li>
+
+            <li class="step">
+              <div class="step-num">4</div>
+              <div class="step-body">
+                <div class="step-title">Перезайдите в Rust — скины в инвентаре!</div>
+                <p>Через 1–2 минуты перезайдите в Rust или обновите инвентарь Steam — все 6 новогодних скинов Kick 4 раунда уже на вашем аккаунте!</p>
+                <a class="action-link" href="https://steamcommunity.com/" target="_blank" rel="noopener">Открыть Steam ↗</a>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside>
+        <div class="card">
+          <div class="side-title">🔗 Быстрые ссылки</div>
+          <div class="quick-links">
+            <a class="quick-link-card" href="https://twitch.facepunch.com/connect#account" target="_blank" rel="noopener">
+              <div>
+                Twitch Drops Rust
+                <span class="sub">twitch.facepunch.com</span>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="quick-link-card" href="https://kick.facepunch.com/" target="_blank" rel="noopener">
+              <div>
+                Kick Drops Rust
+                <span class="sub">kick.facepunch.com</span>
+              </div>
+              <span>↗</span>
+            </a>
+            <a class="quick-link-card" href="https://www.twitch.tv/drops/inventory" target="_blank" rel="noopener">
+              <div>
+                Инвентарь Twitch
+                <span class="sub">twitch.tv/drops/inventory</span>
+              </div>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="side-title">ℹ️ Важная информация</div>
+          <ul class="side-list">
+            <li><b>100% безопасно:</b> официальная привязка Twitch/Kick к Steam, за это не бывает банов и ограничений.</li>
+            <li><b>Работает в любом регионе:</b> активировать дропы можно из любой страны мира.</li>
+            <li><b>В одни руки:</b> каждый выданный аккаунт уникальный и остаётся у вас навсегда.</li>
+            <li><b>Повторные скины:</b> если какие-то скины уже были получены на вашем Steam ранее, второй раз они не придут.</li>
+            <li><b>Лучше с ПК:</b> при активации с телефона приложения Twitch/Kick часто мешают редиректам — используйте браузер на ПК.</li>
+            <li><b>Нужна помощь?</b> Если что-то не получилось — просто напишите нам в чат заказа на Playerok, мы поможем забрать все скины!</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 neznaykass · Rust Drops</div>
+    <div>Магазин на Playerok: <a href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">playerok.com/profile/neznaykass</a></div>
+  </footer>
+
+  <script>
+    function switchTab(tab) {
+      const pT = document.getElementById('panel-twitch');
+      const pK = document.getElementById('panel-kick');
+      const bT = document.getElementById('btn-twitch');
+      const bK = document.getElementById('btn-kick');
+
+      if (tab === 'kick') {
+        pT.classList.remove('visible');
+        pK.classList.add('visible');
+        bT.classList.remove('active-twitch');
+        bK.classList.add('active-kick');
+        history.replaceState(null, '', '#kick');
+      } else {
+        pK.classList.remove('visible');
+        pT.classList.add('visible');
+        bK.classList.remove('active-kick');
+        bT.classList.add('active-twitch');
+        history.replaceState(null, '', '#twitch');
+      }
+    }
+
+    if (window.location.hash === '#kick') {
+      switchTab('kick');
+    }
+  </script>
+</body>
+</html>
