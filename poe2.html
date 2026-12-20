@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Path of Exile 2 — Инструкция по активации Twitch Drops | neznaykass</title>
+  <style>
+    :root { --bg:#0c0a0d; --card:#161318; --card2:#1f1922; --border:#312536; --text:#f3eef5; --muted:#a698ad; --accent:#fb7185; --purple:#9146ff; --green:#22c55e; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',system-ui,sans-serif; background:radial-gradient(circle at 15% 0%,rgba(251,113,133,.12),transparent 40%),radial-gradient(circle at 85% 10%,rgba(145,70,255,.14),transparent 40%),var(--bg); color:var(--text); line-height:1.55; min-height:100vh; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(12,10,13,.88); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); padding:14px 20px; }
+    .topbar-inner { max-width:1120px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:16px; color:#fff; text-decoration:none; }
+    .brand-dot { width:10px; height:10px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+    .nav-links { display:flex; gap:10px; flex-wrap:wrap; }
+    .pill { padding:7px 14px; border-radius:999px; font-size:13px; font-weight:700; text-decoration:none; color:var(--muted); background:var(--card); border:1px solid var(--border); transition:.18s; }
+    .pill:hover, .pill.active { color:#fff; border-color:var(--accent); background:rgba(251,113,133,.16); }
+    .container { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+    .hero { background:linear-gradient(135deg,rgba(251,113,133,.16),rgba(145,70,255,.15)),var(--card); border:1px solid var(--border); border-radius:18px; padding:28px 30px; margin-bottom:26px; }
+    .eyebrow { font-size:12px; font-weight:800; letter-spacing:1.5px; color:var(--accent); text-transform:uppercase; margin-bottom:8px; }
+    .hero h1 { font-size:clamp(24px,4vw,36px); font-weight:900; margin-bottom:10px; }
+    .hero p { color:var(--muted); max-width:740px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr); gap:22px; align-items:start; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; }
+    .step { display:flex; gap:16px; padding-bottom:24px; margin-bottom:24px; border-bottom:1px solid rgba(255,255,255,.06); }
+    .step:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+    .num { flex:0 0 36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--purple),#be123c); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:15px; color:#fff; box-shadow:0 6px 18px rgba(190,18,60,.35); }
+    .step-body { flex:1; min-width:0; }
+    .step-title { font-size:17px; font-weight:800; margin-bottom:6px; color:#fff; }
+    .step-text { color:#d8cedc; font-size:14.5px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; margin-top:10px; padding:9px 16px; border-radius:10px; font-weight:800; font-size:13.5px; text-decoration:none; color:#fff; background:var(--purple); transition:.15s; }
+    .btn:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .btn.rose { background:#be123c; }
+    .shot-wrap { margin-top:12px; border-radius:12px; overflow:hidden; border:1px solid var(--border); cursor:zoom-in; background:#0a080b; }
+    .shot-wrap img { width:100%; display:block; }
+    .shot-cap { font-size:12px; color:var(--muted); padding:8px 12px; background:var(--card2); }
+    .sidebar { position:sticky; top:76px; }
+    .side-title { font-size:17px; font-weight:800; margin-bottom:14px; color:var(--amber); }
+    .info-list { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .info-list li { font-size:13.5px; color:#d8cedc; background:var(--card2); border:1px solid rgba(255,255,255,.06); border-radius:10px; padding:11px 13px; }
+    .info-list b { color:#fff; }
+    .footer { text-align:center; margin-top:40px; color:var(--muted); font-size:13px; }
+    .footer a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .lightbox { position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:99; display:none; align-items:center; justify-content:center; padding:20px; cursor:zoom-out; }
+    .lightbox.open { display:flex; }
+    .lightbox img { max-width:96vw; max-height:92vh; border-radius:12px; border:1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span> neznaykass · Инструкции Twitch Drops</a>
+      <nav class="nav-links">
+        <a class="pill" href="./index.html">Rust Drops</a>
+        <a class="pill" href="./eft.html">Escape from Tarkov</a>
+        <a class="pill" href="./scraft.html">SCRAFT: X</a>
+        <a class="pill active" href="./poe2.html">Path of Exile 2</a>
+        <a class="pill" href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">Магазин ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Пошаговая инструкция по активации</div>
+      <h1>Path of Exile 2 — Twitch Drops (13/13)</h1>
+      <p>Активация занимает 1 минуту. Path of Exile 2 использует единый аккаунт GGG — пароль от игры не нужен, достаточно привязать выданный Twitch на официальном сайте.</p>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="step-body">
+            <div class="step-title">Войдите в выданный Twitch-аккаунт (Инкогнито)</div>
+            <div class="step-text">Откройте браузер на ПК в режиме <b>Инкогнито (Ctrl+Shift+N)</b>, зайдите на Twitch и войдите по выданным <b>логину и паролю</b>.</div>
+            <a class="btn" href="https://www.twitch.tv/login" target="_blank" rel="noopener">Открыть Twitch.tv ↗</a>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">2</div>
+          <div class="step-body">
+            <div class="step-title">Если Twitch просит код с почты — просто пропустите!</div>
+            <div class="step-text">Нажмите <b>«Напомнить позже»</b>, крестик <b>«×»</b> в углу окна или <b>F5</b> на клавиатуре. Почта не требуется.</div>
+            <div class="shot-wrap" onclick="openZoom(this)">
+              <img src="./img/step_twitch_email.png" alt="Пропуск почты Twitch" />
+              <div class="shot-cap">🔍 Нажмите на картинку, чтобы увеличить</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">3</div>
+          <div class="step-body">
+            <div class="step-title">Ошибка входа на Twitch?</div>
+            <div class="step-text">Если появилась плашка «Произошла ошибка. Попробуйте снова» — смените браузер (лучше Google Chrome в Инкогнито) или временно включите VPN.</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">4</div>
+          <div class="step-body">
+            <div class="step-title">Подключите Twitch в аккаунте Path of Exile</div>
+            <div class="step-text">Перейдите на <b>pathofexile.com/my-account/connections</b>, войдите в свой игровой аккаунт GGG, в разделе <b>«Other Connections»</b> нажмите <b>«Connect»</b> напротив Twitch (если был привязан старый — сначала отвяжите) и подтвердите <b>«Authorize»</b>.</div>
+            <a class="btn rose" href="https://www.pathofexile.com/my-account/connections" target="_blank" rel="noopener">Открыть pathofexile.com/my-account/connections ↗</a>
+            <div class="shot-wrap" onclick="openZoom(this)">
+              <img src="./img/poe2_step_link.png" alt="Привязка Twitch в Path of Exile 2" />
+              <div class="shot-cap">🔍 Нажмите на картинку, чтобы увеличить</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="num">5</div>
+          <div class="step-body">
+            <div class="step-title">Забирайте награды в игре (клавиша M)</div>
+            <div class="step-text">Готово! На странице появится статус, что аккаунт привязан к Twitch. Все 13 скинов и эффектов появятся в игре во вкладке <b>Магазин → Купленные предметы (клавиша M)</b>. Если не пришли за 10 минут — переподключите Twitch.</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card sidebar">
+        <div class="side-title">⚠️ Важная информация</div>
+        <ul class="info-list">
+          <li><b>100% безопасно:</b> официальная привязка Twitch, никаких банов и санкций.</li>
+          <li><b>Работает везде:</b> без региональных ограничений, активация из любой точки мира.</li>
+          <li><b>1 раз на аккаунт:</b> каждый дроп можно получить на один игровой аккаунт GGG только один раз.</li>
+          <li><b>Активируйте сразу:</b> время жизни дропов в Twitch ограничено (~180 дней).</li>
+          <li><b>Лучше с ПК:</b> привязывайте через полную браузерную версию на компьютере.</li>
+          <li><b>Нужна помощь?</b> Напишите прямо в чат сделки на Playerok (или команду <code>!продавец</code>)!</li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="footer">© 2026 Магазин <a href="https://playerok.com/profile/neznaykass/products" target="_blank">neznaykass</a> · Автовыдача 24/7</footer>
+  </main>
+
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')"><img id="lb-img" src="" alt="" /></div>
+  <script>function openZoom(el){const i=el.querySelector('img');if(!i)return;document.getElementById('lb-img').src=i.src;document.getElementById('lb').classList.add('open');}</script>
+</body>
+</html>
