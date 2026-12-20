@@ -345,6 +345,46 @@
 
     .callout b { color: #ffffff; }
 
+    .screen-card {
+      margin-top: 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0d1016;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .screen-card:hover {
+      border-color: rgba(192, 132, 252, 0.45);
+      transform: translateY(-1px);
+    }
+    .screen-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85);
+    }
+
     .kbd {
       display: inline-block;
       padding: 2px 7px;
@@ -505,6 +545,7 @@
                 <div class="callout info">
                   <b>Если Twitch просит код с почты:</b> просто нажмите <b>«Напомнить позже»</b>, крестик <b>×</b> или обновите страницу (<span class="kbd">F5</span>) — подтверждать почту не нужно!
                 </div>
+                <div class="screen-card" onclick="openZoom(this)"><img src="img/step_twitch_email.png" alt="Пропуск подтверждения почты Twitch" loading="lazy" /></div>
               </div>
             </li>
 
@@ -517,6 +558,7 @@
                 <div class="callout warn">
                   <b>⚠️ ОЧЕНЬ ВАЖНО!</b> Сначала подключайте именно <b>ваш Steam</b>, а уже потом выданный Twitch! На Steam обязательно должна быть <b>куплена игра Rust</b> (семейный доступ Family Sharing не подходит).
                 </div>
+                <div class="screen-card" onclick="openZoom(this)"><img src="img/step_fp_steam.png" alt="Сначала подключаем Steam" loading="lazy" /></div>
               </div>
             </li>
 
@@ -528,6 +570,7 @@
                 <div class="callout info">
                   Если кнопки <b>UNLINK ACCOUNT</b> нет — просто переходите к следующему шагу.
                 </div>
+                <div class="screen-card" onclick="openZoom(this)"><img src="img/step_fp_unlink.png" alt="Кнопка Unlink Account" loading="lazy" /></div>
               </div>
             </li>
 
@@ -539,6 +582,7 @@
                 <div class="callout info">
                   <b>Ошибка «That Twitch account is already linked to a Steam account»?</b> Не паникуйте — это известный баг браузера. Откройте окно <b>Инкогнито</b> (<span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">N</span>) и пройдите инструкцию заново с Шага 2.
                 </div>
+                <div class="screen-card" onclick="openZoom(this)"><img src="img/step_fp_activate.png" alt="Кнопка Activate Drops" loading="lazy" /></div>
               </div>
             </li>
 
@@ -554,6 +598,7 @@
                   <b>Пишет, что дропов нет?</b> Зайдите в инвентарь Twitch и нажмите «Забрать» напротив наград, затем снова нажмите <b>CHECK FOR MISSING DROPS</b>:<br />
                   <a class="action-link" href="https://www.twitch.tv/drops/inventory" target="_blank" rel="noopener">Открыть инвентарь Twitch Drops ↗</a>
                 </div>
+                <div class="screen-card" onclick="openZoom(this)"><img src="img/step_fp_check.png" alt="Кнопка Check for Missing Drops" loading="lazy" /></div>
               </div>
             </li>
 
@@ -583,6 +628,7 @@
                 <div class="callout info">
                   <b>Если Kick запрашивает 2FA-код (6 цифр):</b> откройте выданную в заказе <b>2FA-ссылку</b> в новой вкладке — там сразу покажется актуальный 6-значный код для входа!
                 </div>
+                <div class="screen-card" onclick="openZoom(this)"><img src="img/step_kick_2fa.png" alt="Вход на Kick с 2FA кодом" loading="lazy" /></div>
               </div>
             </li>
 
@@ -670,7 +716,21 @@
     <div>Магазин на Playerok: <a href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">playerok.com/profile/neznaykass</a></div>
   </footer>
 
+  <div id="lightbox" class="lightbox" onclick="closeZoom()">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
   <script>
+    function openZoom(el) {
+      const src = el.querySelector('img').src;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeZoom() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeZoom(); });
+
     function switchTab(tab) {
       const pT = document.getElementById('panel-twitch');
       const pK = document.getElementById('panel-kick');
