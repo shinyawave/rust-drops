@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>2FA Генератор кодов (TOTP)</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: rgba(255, 255, 255, 0.045);
+      --line: rgba(255, 255, 255, 0.10);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #22c55e;
+      --accent-2: #53fc18;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 80% 10%, rgba(34, 197, 94, 0.14), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 15% 90%, rgba(56, 189, 248, 0.10), transparent 65%);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 24px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.30);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .code-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+      user-select: none;
+    }
+
+    .code-box:hover {
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .code-box:active {
+      transform: scale(0.99);
+    }
+
+    .code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .timer-sec {
+      font-weight: 700;
+      color: #e4e4e7;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.25s linear, background 0.25s ease;
+    }
+
+    .progress-bar.warn {
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    }
+
+    .progress-bar.danger {
+      background: linear-gradient(90deg, #ef4444, #f87171);
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-copy:hover { filter: brightness(1.08); }
+    .btn-copy:active { transform: scale(0.99); }
+    .btn-copy:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: none;
+    }
+
+    .btn-copy.copied {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #f0f9ff;
+    }
+
+    .manual-wrap {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .manual-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .secret-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .secret-input:focus {
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    .err {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.30);
+      color: #fca5a5;
+      font-size: 12.5px;
+      display: none;
+    }
+
+    .hint {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="card">
+    <div class="badge">🔐 2FA · TOTP Authenticator</div>
+    <h1>Одноразовый 2FA-код</h1>
+    <p class="sub">Код обновляется каждые 30 секунд автоматически. Нажмите кнопку ниже, чтобы скопировать его.</p>
+
+    <div class="code-box" id="codeBox" title="Нажмите, чтобы скопировать">
+      <div class="code-value" id="codeValue">--- ---</div>
+      <div class="timer-row">
+        <span>Обновление через</span>
+        <span class="timer-sec" id="timerSec">-- сек</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <button class="btn-copy" id="copyBtn" disabled>📋 Скопировать код</button>
+
+    <div class="err" id="errBox"></div>
+
+    <div class="manual-wrap">
+      <label class="manual-label" for="secretInput">Секретный ключ (Base32):</label>
+      <input
+        id="secretInput"
+        class="secret-input"
+        type="text"
+        placeholder="Вставьте 2FA-ключ (например, JBSWY3DPEHPK3PXP)"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </div>
+
+    <p class="hint">
+      Вычисления происходят локально в вашем браузере (RFC 6238).<br />
+      Если код не подошёл — подождите обновления таймера и введите новый.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      const codeValueEl = document.getElementById("codeValue");
+      const timerSecEl = document.getElementById("timerSec");
+      const progressBarEl = document.getElementById("progressBar");
+      const copyBtn = document.getElementById("copyBtn");
+      const codeBox = document.getElementById("codeBox");
+      const secretInput = document.getElementById("secretInput");
+      const errBox = document.getElementById("errBox");
+
+      let currentCode = "";
+      let currentSecret = "";
+      let copyResetTimer = null;
+
+      // Clean Base32 decoder (RFC 4648)
+      function base32ToBytes(str) {
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        const cleaned = (str || "").toUpperCase().replace(/[^A-Z2-7]/g, "");
+        if (!cleaned) return null;
+        let bits = 0;
+        let value = 0;
+        const out = [];
+        for (let i = 0; i < cleaned.length; i++) {
+          const idx = alphabet.indexOf(cleaned[i]);
+          if (idx === -1) return null;
+          value = (value << 5) | idx;
+          bits += 5;
+          if (bits >= 8) {
+            out.push((value >>> (bits - 8)) & 0xff);
+            bits -= 8;
+          }
+        }
+        return new Uint8Array(out);
+      }
+
+      // Pure JS SHA-1 + HMAC-SHA1 fallback (works even in non-HTTPS/older browsers)
+      function sha1(bytes) {
+        const ml = bytes.length * 8;
+        const withOne = new Uint8Array(bytes.length + 1);
+        withOne.set(bytes);
+        withOne[bytes.length] = 0x80;
+        let padLen = (56 - (withOne.length % 64) + 64) % 64;
+        const msg = new Uint8Array(withOne.length + padLen + 8);
+        msg.set(withOne);
+        const dv = new DataView(msg.buffer);
+        dv.setUint32(msg.length - 8, Math.floor(ml / 0x100000000), false);
+        dv.setUint32(msg.length - 4, ml >>> 0, false);
+
+        let h0 = 0x67452301;
+        let h1 = 0xefcdab89;
+        let h2 = 0x98badcfe;
+        let h3 = 0x10325476;
+        let h4 = 0xc3d2e1f0;
+        const w = new Uint32Array(80);
+
+        for (let i = 0; i < msg.length; i += 64) {
+          for (let j = 0; j < 16; j++) {
+            w[j] = dv.getUint32(i + j * 4, false);
+          }
+          for (let j = 16; j < 80; j++) {
+            const t = w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16];
+            w[j] = ((t << 1) | (t >>> 31)) >>> 0;
+          }
+          let a = h0, b = h1, c = h2, d = h3, e = h4;
+          for (let j = 0; j < 80; j++) {
+            let f, k;
+            if (j < 20) {
+              f = (b & c) | ((~b) & d);
+              k = 0x5a827999;
+            } else if (j < 40) {
+              f = b ^ c ^ d;
+              k = 0x6ed9eba1;
+            } else if (j < 60) {
+              f = (b & c) | (b & d) | (c & d);
+              k = 0x8f1bbcdc;
+            } else {
+              f = b ^ c ^ d;
+              k = 0xca62c1d6;
+            }
+            const temp = ((((a << 5) | (a >>> 27)) >>> 0) + f + e + k + w[j]) >>> 0;
+            e = d; d = c; c = ((b << 30) | (b >>> 2)) >>> 0; b = a; a = temp;
+          }
+          h0 = (h0 + a) >>> 0;
+          h1 = (h1 + b) >>> 0;
+          h2 = (h2 + c) >>> 0;
+          h3 = (h3 + d) >>> 0;
+          h4 = (h4 + e) >>> 0;
+        }
+        const out = new Uint8Array(20);
+        const odv = new DataView(out.buffer);
+        odv.setUint32(0, h0, false);
+        odv.setUint32(4, h1, false);
+        odv.setUint32(8, h2, false);
+        odv.setUint32(12, h3, false);
+        odv.setUint32(16, h4, false);
+        return out;
+      }
+
+      function hmacSha1(keyBytes, dataBytes) {
+        const blockSize = 64;
+        let k = keyBytes;
+        if (k.length > blockSize) k = sha1(k);
+        const keyPad = new Uint8Array(blockSize);
+        keyPad.set(k);
+        const oPad = new Uint8Array(blockSize + 20);
+        const iPad = new Uint8Array(blockSize + dataBytes.length);
+        for (let i = 0; i < blockSize; i++) {
+          oPad[i] = keyPad[i] ^ 0x5c;
+          iPad[i] = keyPad[i] ^ 0x36;
+        }
+        iPad.set(dataBytes, blockSize);
+        oPad.set(sha1(iPad), blockSize);
+        return sha1(oPad);
+      }
+
+      function generateTotp(secret, nowMs) {
+        const keyBytes = base32ToBytes(secret);
+        if (!keyBytes || keyBytes.length === 0) return null;
+        const counter = Math.floor(nowMs / 1000 / 30);
+        const msg = new Uint8Array(8);
+        const dv = new DataView(msg.buffer);
+        dv.setUint32(0, Math.floor(counter / 0x100000000), false);
+        dv.setUint32(4, counter >>> 0, false);
+
+        const hash = hmacSha1(keyBytes, msg);
+        const offset = hash[hash.length - 1] & 0x0f;
+        const binCode =
+          ((hash[offset] & 0x7f) << 24) |
+          ((hash[offset + 1] & 0xff) << 16) |
+          ((hash[offset + 2] & 0xff) << 8) |
+          (hash[offset + 3] & 0xff);
+        return String(binCode % 1000000).padStart(6, "0");
+      }
+
+      function showError(msg) {
+        if (!msg) {
+          errBox.style.display = "none";
+          errBox.textContent = "";
+        } else {
+          errBox.style.display = "block";
+          errBox.textContent = msg;
+        }
+      }
+
+      function tick() {
+        const now = Date.now();
+        const secInPeriod = (now / 1000) % 30;
+        const remain = Math.ceil(30 - secInPeriod);
+        const pct = Math.max(0, Math.min(100, ((30 - secInPeriod) / 30) * 100));
+
+        timerSecEl.textContent = remain + " сек";
+        progressBarEl.style.width = pct.toFixed(1) + "%";
+        progressBarEl.classList.remove("warn", "danger");
+        if (remain <= 5) progressBarEl.classList.add("danger");
+        else if (remain <= 10) progressBarEl.classList.add("warn");
+
+        if (!currentSecret) {
+          currentCode = "";
+          codeValueEl.textContent = "--- ---";
+          copyBtn.disabled = true;
+          return;
+        }
+
+        const code = generateTotp(currentSecret, now);
+        if (!code) {
+          currentCode = "";
+          codeValueEl.textContent = "--- ---";
+          copyBtn.disabled = true;
+          showError("Некорректный секретный ключ Base32. Проверьте ссылку или ключ.");
+          return;
+        }
+
+        showError("");
+        currentCode = code;
+        codeValueEl.textContent = code.slice(0, 3) + " " + code.slice(3);
+        copyBtn.disabled = false;
+      }
+
+      function copyCode() {
+        if (!currentCode) return;
+        const done = () => {
+          copyBtn.classList.add("copied");
+          copyBtn.textContent = "✅ Код скопирован: " + currentCode;
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.textContent = "📋 Скопировать код";
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentCode).then(done).catch(() => {
+            fallbackCopy(currentCode);
+            done();
+          });
+        } else {
+          fallbackCopy(currentCode);
+          done();
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function extractSecret(raw) {
+        if (!raw) return "";
+        const m = raw.match(/[?&](?:secret|key|code)=([A-Za-z2-7=]+)/i);
+        if (m) return m[1].trim();
+        return raw.trim();
+      }
+
+      // Read ?secret=... or ?key=... or #secret
+      const params = new URLSearchParams(window.location.search);
+      const initial =
+        params.get("secret") ||
+        params.get("key") ||
+        params.get("code") ||
+        (window.location.hash ? window.location.hash.slice(1) : "");
+
+      if (initial) {
+        currentSecret = extractSecret(initial);
+        secretInput.value = currentSecret;
+      }
+
+      secretInput.addEventListener("input", () => {
+        currentSecret = extractSecret(secretInput.value);
+        tick();
+      });
+
+      copyBtn.addEventListener("click", copyCode);
+      codeBox.addEventListener("click", copyCode);
+
+      tick();
+      setInterval(tick, 250);
+    })();
+  </script>
+</body>
+</html>
