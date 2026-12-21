@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>Hunt: Showdown 1896 — Инструкция по активации Twitch Drops | neznaykass</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --card: rgba(255, 255, 255, 0.04);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #d97706;
+      --accent-2: #fbbf24;
+      --danger-bg: rgba(239, 68, 68, 0.09);
+      --danger-border: rgba(239, 68, 68, 0.32);
+      --danger-text: #fca5a5;
+      --ok-bg: rgba(34, 197, 94, 0.09);
+      --ok-border: rgba(34, 197, 94, 0.30);
+      --ok-text: #86efac;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 45% at 85% 5%, rgba(217, 119, 6, 0.18), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 10% 90%, rgba(180, 83, 9, 0.14), transparent 65%);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.80);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #b45309, #f59e0b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 4px 18px rgba(217, 119, 6, 0.35);
+    }
+
+    .brand-name { font-weight: 800; font-size: 16px; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .game-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .nav-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: 0.15s ease;
+    }
+
+    .nav-pill:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); }
+    .nav-pill.active {
+      background: rgba(217, 119, 6, 0.24);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fff;
+    }
+
+    main { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero { text-align: center; margin-bottom: 30px; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--accent-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 620px; margin: 0 auto; }
+
+    .alert { border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; font-size: 14px; border: 1px solid; }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .alert strong { color: #fff; }
+
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin-bottom: 16px; }
+    .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, #b45309, #f59e0b);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 15px; flex-shrink: 0;
+    }
+
+    .step h2 { font-size: 18px; font-weight: 800; }
+    .step p { color: #d4d4d8; font-size: 14.5px; margin-bottom: 12px; }
+    .step ul { margin-left: 20px; color: #d4d4d8; font-size: 14px; margin-bottom: 12px; }
+    .step li { margin-bottom: 6px; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; transition: 0.15s ease; }
+    .btn-primary { background: linear-gradient(135deg, #b45309, #d97706); color: #fff; box-shadow: 0 6px 20px rgba(217, 119, 6, 0.35); }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line); color: var(--text); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+
+    footer { text-align: center; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent-2); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">
+        <div class="brand-icon">HS</div>
+        <div>
+          <div class="brand-name">neznaykass · Hunt: Showdown</div>
+          <div class="brand-sub">Пошаговая активация Twitch Drops за 2 минуты</div>
+        </div>
+      </a>
+      <nav class="game-nav">
+        <a class="nav-pill" href="./index.html">🦀 Rust</a>
+        <a class="nav-pill" href="./eft.html">🎯 Tarkov</a>
+        <a class="nav-pill" href="./scraft.html">☢️ SCRAFT: X</a>
+        <a class="nav-pill" href="./poe2.html">⚔️ PoE 2</a>
+        <a class="nav-pill" href="./warframe.html">⚡ Warframe</a>
+        <a class="nav-pill active" href="./hunt.html">🤠 Hunt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-badge">🤠 Steam · PlayStation · Xbox</div>
+      <h1>Активация Twitch Drops в Hunt: Showdown 1896</h1>
+      <p>Выполните 4 шага в полной версии браузера на ПК (рекомендуем Google Chrome в режиме Инкогнито) — все охотники, сундуки и скины придут в игру автоматически.</p>
+    </div>
+
+    <div class="alert alert-danger">
+      ⚠️ <strong>Важно:</strong> каждый предмет Twitch Drops можно получить <strong>только 1 раз</strong> на один игровой аккаунт (если часть предметов вы уже получали ранее — придут только новые). Twitch скрывает в инвентаре дропы старше 6 месяцев, но в игру приходят <strong>все</strong> заявленные награды!
+    </div>
+
+    <div class="alert alert-ok">
+      ✅ <strong>Безопасно и без региональных ограничений:</strong> работает из любой страны мира для Steam, PlayStation и Xbox. После получения наград в игре выданный Twitch можно отвязать — предметы останутся навсегда.
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">1</div>
+        <h2>Войдите в выданный Twitch-аккаунт</h2>
+      </div>
+      <p>Откройте Twitch в браузере, выйдите из своего аккаунта и войдите по выданным нами <strong>Логину</strong> и <strong>Паролю</strong>.</p>
+      <ul>
+        <li>Если Twitch попросит код с почты — нажмите <strong>«Напомнить позже»</strong>, закройте окно крестиком или нажмите <strong>F5</strong>.</li>
+        <li>Если при входе ошибка «Произошла ошибка. Попробуйте снова» — смените браузер (или откройте режим Инкогнито).</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="https://www.twitch.tv/login" target="_blank" rel="noopener">🟣 Войти в Twitch</a>
+        <a class="btn btn-secondary" href="https://www.twitch.tv/drops/inventory" target="_blank" rel="noopener">🎁 Инвентарь Drops</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">2</div>
+        <h2>Отвяжите старый Twitch (если был привязан)</h2>
+      </div>
+      <p>Перейдите на официальную страницу привязки <strong>Hunt: Showdown</strong>. Если ранее уже был привязан другой Twitch — нажмите на <strong>3 точки → Unlink game account → Unsubscribe</strong>.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://www.huntshowdown.com/twitchdrops/streamers" target="_blank" rel="noopener">🌐 Страница привязки Hunt: Showdown</a>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">3</div>
+        <h2>Привяжите купленный Twitch к вашей платформе</h2>
+      </div>
+      <p>На той же странице нажмите <strong>«Подключить» (Link Account)</strong>, выберите вашу игровую платформу (<strong>Steam / PlayStation / Xbox</strong>) и подтвердите привязку к выданному Twitch-аккаунту.</p>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <div class="step-num">4</div>
+        <h2>Зайдите в игру и заберите награды</h2>
+      </div>
+      <p>Запустите (или перезапустите) <strong>Hunt: Showdown 1896</strong> — все охотники, Supply Crates и скины начислятся автоматически.</p>
+      <ul>
+        <li>Если награды не появились за 10 минут — попробуйте переподключить Twitch на странице выше. Максимальное время доставки серверами игры — до 24 часов.</li>
+        <li>После получения всех предметов в игре вы можете отвязать наш Twitch-аккаунт — предметы не пропадут.</li>
+      </ul>
+    </div>
+
+    <footer>
+      Магазин <a href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">neznaykass на Playerok</a> · Автовыдача 24/7
+    </footer>
+  </main>
+</body>
+</html>
