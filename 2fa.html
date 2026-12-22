@@ -421,8 +421,29 @@
         }
       }
 
+      let serverOffsetMs = 0;
+
+      async function syncServerTime() {
+        try {
+          const t0 = Date.now();
+          const resp = await fetch(window.location.pathname + "?_ts=" + t0, {
+            method: "HEAD",
+            cache: "no-store",
+          });
+          const dateHdr = resp.headers.get("Date");
+          if (dateHdr) {
+            const serverMs = Date.parse(dateHdr);
+            if (!Number.isNaN(serverMs)) {
+              const rtt = Math.max(0, Date.now() - t0);
+              serverOffsetMs = serverMs + Math.round(rtt / 2) - Date.now();
+              tick();
+            }
+          }
+        } catch (e) {}
+      }
+
       function tick() {
-        const now = Date.now();
+        const now = Date.now() + serverOffsetMs;
         const secInPeriod = (now / 1000) % 30;
         const remain = Math.ceil(30 - secInPeriod);
         const pct = Math.max(0, Math.min(100, ((30 - secInPeriod) / 30) * 100));
@@ -516,6 +537,8 @@
       copyBtn.addEventListener("click", copyCode);
       codeBox.addEventListener("click", copyCode);
 
+      syncServerTime();
+      setInterval(syncServerTime, 60000);
       tick();
       setInterval(tick, 250);
     })();
