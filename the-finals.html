@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b10" />
+  <title>THE FINALS — Инструкция по активации Twitch Drops | neznaykass</title>
+  <style>
+    :root {
+      --bg: #090b10; --card: rgba(255,255,255,0.04); --line: rgba(255,255,255,0.09);
+      --text: #f4f4f5; --muted: #a1a1aa; --accent: #f43f5e; --accent-2: #fb7185;
+      --danger-bg: rgba(239,68,68,0.09); --danger-border: rgba(239,68,68,0.35); --danger-text: #fca5a5;
+      --ok-bg: rgba(34,197,94,0.09); --ok-border: rgba(34,197,94,0.30); --ok-text: #86efac;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
+    .bg-glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 60% 45% at 85% 5%, rgba(244,63,94,0.20), transparent 65%), radial-gradient(ellipse 55% 45% at 10% 90%, rgba(250,204,21,0.12), transparent 65%); }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(9,11,16,0.80); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .header-inner { max-width: 1120px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-icon { width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #f43f5e, #f59e0b); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; }
+    .brand-name { font-weight: 800; font-size: 16px; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .game-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-pill { padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 700; }
+    .nav-pill.active { background: rgba(244,63,94,0.24); border-color: rgba(251,113,133,0.55); color: #fff; }
+    main { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero { text-align: center; margin-bottom: 30px; }
+    .hero-badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(244,63,94,0.16); border: 1px solid rgba(251,113,133,0.35); color: var(--accent-2); font-size: 12.5px; font-weight: 700; margin-bottom: 14px; }
+    h1 { font-size: clamp(26px, 4.5vw, 38px); font-weight: 900; margin-bottom: 10px; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 620px; margin: 0 auto; }
+    .alert { border-radius: 16px; padding: 16px 18px; margin-bottom: 18px; font-size: 14px; border: 1px solid; }
+    .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .alert-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .alert strong { color: #fff; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin-bottom: 16px; }
+    .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .step-num { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, #f43f5e, #f59e0b); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; flex-shrink: 0; }
+    .step h2 { font-size: 18px; font-weight: 800; }
+    .step p { color: #d4d4d8; font-size: 14.5px; margin-bottom: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; }
+    .btn-secondary { background: rgba(255,255,255,0.07); border: 1px solid var(--line); color: var(--text); }
+    footer { text-align: center; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer a { color: var(--accent-2); text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">
+        <div class="brand-icon">TF</div>
+        <div><div class="brand-name">neznaykass · THE FINALS</div><div class="brand-sub">Активация Twitch Drops через Embark ID</div></div>
+      </a>
+      <nav class="game-nav">
+        <a class="nav-pill" href="./index.html">🦀 Rust</a>
+        <a class="nav-pill" href="./eft.html">🎯 Tarkov</a>
+        <a class="nav-pill" href="./marvel-rivals.html">🦸 Marvel Rivals</a>
+        <a class="nav-pill" href="./apex.html">🔥 Apex</a>
+        <a class="nav-pill active" href="./the-finals.html">💥 THE FINALS</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="hero-badge">💥 Steam · PlayStation · Xbox · Embark ID</div>
+      <h1>Активация Twitch Drops в THE FINALS</h1>
+      <p>Выполните 3 шага в браузере (рекомендуем Инкогнито) — все скины на оружие, гаджеты, брелки и одежда придут в игру через Embark ID.</p>
+    </div>
+    <div class="alert alert-danger">
+      ⚠️ <strong>Важно для пользователей из РФ:</strong> сайт <strong>id.embark.games</strong> иногда выдаёт ошибку привязки с российского IP. Если возникает ошибка — используйте другой браузер / смену IP, либо обратитесь в поддержку Embark. Не отвязывайте наш Twitch, пока не заберёте все награды в игре!
+    </div>
+    <div class="alert alert-ok">
+      ✅ <strong>Награды старше 6 месяцев</strong> не отображаются в списке «Инвентарь» на сайте Twitch, но гарантированно приходят в игру после привязки Embark ID!
+    </div>
+    <div class="step">
+      <div class="step-head"><div class="step-num">1</div><h2>Войдите в выданный Twitch-аккаунт</h2></div>
+      <p>Откройте Twitch в режиме Инкогнито и войдите по выданным <strong>Логину</strong> и <strong>Паролю</strong> (если попросит код с почты — нажмите «Напомнить позже» или F5).</p>
+      <div class="btn-row"><a class="btn btn-secondary" href="https://www.twitch.tv/login" target="_blank" rel="noopener">🟣 Войти в Twitch</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><div class="step-num">2</div><h2>Привяжите Twitch в Embark ID</h2></div>
+      <p>Откройте <strong>id.embark.games/id/connected-platforms</strong>, войдите в свой Embark ID (через Steam / PS / Xbox), отвяжите старый Twitch (если был) и нажмите <strong>Link Twitch</strong>.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="https://id.embark.games/id/connected-platforms" target="_blank" rel="noopener">🌐 Открыть Embark ID</a></div>
+    </div>
+    <div class="step">
+      <div class="step-head"><div class="step-num">3</div><h2>Зайдите в THE FINALS</h2></div>
+      <p>Перезапустите игру — все 95 предметов (скины на оружие, мечи, гаджеты, брелки и одежда) появятся в инвентаре.</p>
+    </div>
+    <footer>Магазин <a href="https://playerok.com/profile/neznaykass/products" target="_blank" rel="noopener">neznaykass на Playerok</a> · Автовыдача 24/7</footer>
+  </main>
+</body>
+</html>
